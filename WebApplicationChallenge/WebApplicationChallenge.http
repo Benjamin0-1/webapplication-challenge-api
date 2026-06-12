@@ -1,0 +1,86 @@
+@WebApplicationChallenge_HostAddress = http://localhost:5111
+
+### Login — seeded executive (stores token automatically)
+POST {{WebApplicationChallenge_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "carlos.reyes@empresa.com",
+  "password": "Admin1234!"
+}
+
+> {%
+  client.global.set("token", response.body.accessToken);
+%}
+
+###
+
+### GET all clients — default pagination (page 1, size 10)
+GET {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes?page=1&pageSize=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### GET all clients — filter by first name
+GET {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes?firstName=Ana&page=1&pageSize=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### GET all clients — filter by RFC
+GET {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes?rfc=TOLU880320CD3&page=1&pageSize=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### GET clients by status — active
+GET {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes/estatus/true
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### GET clients by status — inactive
+GET {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes/estatus/false
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### POST create new client
+POST {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Marco",
+  "lastName": "Ruiz",
+  "email": "marco.ruiz@correo.com",
+  "rfc": "RUIM950305GH5",
+  "clientTypeId": 1,
+  "password": "Password123!",
+  "confirmPassword": "Password123!"
+}
+
+###
+
+### PUT deactivate client (Luis Torres — Id 2)
+PUT {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes/2/estatus
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+false
+
+###
+
+### PUT reactivate client (Luis Torres — Id 2)
+PUT {{WebApplicationChallenge_HostAddress}}/api/v1/executive/clientes/2/estatus
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+true
+
+###
