@@ -17,3 +17,11 @@ La arquitectura se divide en Api (controllers, services, DTOs, helpers y filtros
 La configuración JWT se define en `appsettings.json` con Secret, Issuer y Audience, aunque en tests estos valores se sobrescriben automáticamente.
 
 El sistema está diseñado para desarrollo y testing, no para producción sin una base de datos persistente, y utiliza tecnologías como ASP.NET Core .NET 10, Entity Framework Core, SQLite in-memory, JWT Authentication, FluentValidation y xUnit, con posibles mejoras futuras como roles avanzados, base de datos persistente, refresh tokens, Docker, versionado de API y logging con Serilog.
+
+
+<img width="738" height="773" alt="image" src="https://github.com/user-attachments/assets/80348760-d3e8-48ad-9c3f-64d159f4c3e0" />
+
+<img width="784" height="746" alt="image" src="https://github.com/user-attachments/assets/ee9c8afa-41fd-4387-ab57-4488ad01df2e" />
+<img width="867" height="832" alt="image" src="https://github.com/user-attachments/assets/af5a9ea8-8fba-4895-bd31-2ce0cb6135ba" />
+<img width="822" height="768" alt="image" src="https://github.com/user-attachments/assets/0bf399bf-16cd-4db9-878c-2ef5822a4d02" />
+
